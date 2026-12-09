@@ -29,4 +29,4 @@ Avant de comparer les sites, on vérifiera la couverture des compteurs. Une heur
 
 Ouvrir [trafic_cycliste_paris_2025.ipynb](trafic_cycliste_paris_2025.ipynb), installer les dépendances indiquées puis exécuter toutes les cellules depuis Jupyter. Le notebook télécharge l’archive dans `data/` si elle est absente. La dernière cellule lance Dash et exporte les quatre graphiques dans `resultats/tableau_de_bord.html`.
 
-Renseigner les noms de l’équipe dans `MEMBRES` avant le rendu.
+Équipe : Riyane IDRISSI KAITOUNI, Lucas GOUTODIER, Nathan KANG.
