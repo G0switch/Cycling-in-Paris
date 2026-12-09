@@ -2,45 +2,35 @@
 
 **Trafic cycliste à Paris en 2025**
 
-Projet final du module *Programming in Data Science*. Où et quand compte-t-on le plus de passages à vélo à Paris ? Le projet suit la démarche KDD, de l’exploration des données à la présentation des indicateurs dans un tableau de bord.
+Projet final du module *Programming for Data Science*. Où et quand passe-t-on le plus à vélo dans Paris ? Le projet suit la démarche KDD, de l'exploration des données jusqu'à un tableau de bord qui présente quatre indicateurs.
+
+**Équipe** : Nathan KANG (chef d'équipe), Riyane IDRISSI KAITOUNI, Lucas GOUTODIER.
 
 ## Données
 
-Le projet s’appuie sur les comptages horaires de la Ville de Paris. L’[archive officielle de 2025](data/2025-comptage-velo-donnees-compteurs.zip) est conservée au format ZIP dans le dépôt. Chaque observation fournit un comptage pour une heure et un compteur associé à un sens de circulation. Le fichier contient aussi l’identifiant du site et ses coordonnées. La source est publiée sous licence Open Database License (ODbL). [Ville de Paris - Comptage vélo, historique](https://opendata.paris.fr/explore/dataset/comptage-velo-historique-donnees-compteurs/)
+[Comptage vélo : historique des données compteurs](https://opendata.paris.fr/explore/dataset/comptage-velo-historique-donnees-compteurs/), Ville de Paris, année 2025, licence ODbL. Chaque ligne donne le nombre de vélos passés devant un compteur pendant une heure, avec le site de comptage et ses coordonnées GPS.
 
-Avant de comparer les sites, on vérifiera la couverture des compteurs. Une heure manquante peut correspondre à une panne, à des travaux ou à un compteur encore absent. Les résultats porteront sur les passages mesurés aux sites de comptage.
+L'archive est fournie dans [`data/2025-comptage-velo-donnees-compteurs.zip`](data/).
 
-## Analyses
+## Indicateurs
 
-| Analyse | Méthode vue en TP | Résultat attendu |
+| Indicateur | Méthode | Résultat |
 | --- | --- | --- |
-| Agrégation | `pandas.groupby` (TP7), après contrôle de la qualité des données (TP4) | Classement des sites par passages quotidiens moyens, après agrégation des sens sur les jours suffisamment renseignés. |
-| Motifs fréquents | Apriori et règles d’association avec `mlxtend` (Lab 9) | Paires de sites qui connaissent souvent des pics pendant la même heure. |
-| Prévision | Prophet (TP7) | Prévision des passages quotidiens sur quelques sites, évaluée sur les dernières semaines observées. |
-| Clustering spatial | GeoPandas et OPTICS (TP8) | Carte des concentrations géographiques parmi les sites les plus fréquentés. |
+| Sites les plus fréquentés | Regroupement avec `pandas.groupby` | Nombre moyen de vélos par jour sur chaque site |
+| Pics simultanés | Motifs fréquents : Apriori et règles d'association (`mlxtend`) | Paires de sites souvent en pic pendant la même heure |
+| Prévision (temporel) | Prophet | Prévision des vélos par jour sur le site le plus fréquenté, avec son erreur (MAE) |
+| Groupes géographiques (spatial) | Clustering OPTICS (`scikit-learn`) | Carte des zones où se concentrent les sites les plus fréquentés |
 
-## Livrables prévus
+## Contenu du dépôt
 
-- Un notebook Jupyter qui documente la préparation des données, les choix de méthode et l’interprétation des quatre indicateurs.
-- Un tableau de bord Dash avec les quatre visualisations, le nom du jeu de données et les noms des membres de l’équipe.
-- Des slides PDF pour présenter le projet et ses résultats.
+- [`Kang_notebook.ipynb`](Kang_notebook.ipynb) : le notebook (code, explications et résultats)
+- [`resultats/Kang_dashboard.html`](resultats/Kang_dashboard.html) : copie HTML du tableau de bord, preuve de fonctionnement
+- [`data/`](data/) : les données
 
-## Arborescence
+## Exécuter le projet
 
-~~~text
-Cycling-in-Paris/
-├── README.md
-├── trafic_cycliste_paris_2025.ipynb
-├── data/
-│   └── 2025-comptage-velo-donnees-compteurs.zip
-└── resultats/
-    └── tableau_de_bord.html
-~~~
+```
+pip install pandas scikit-learn mlxtend prophet plotly nbformat dash
+```
 
-L’[export HTML des quatre analyses](resultats/tableau_de_bord.html) s’ouvre dans un navigateur et se consulte hors ligne.
-
-## Exécuter le notebook
-
-Ouvrir [Kang_notebook.ipynb](Kang_notebook.ipynb), installer les dépendances indiquées puis exécuter toutes les cellules depuis Jupyter. Le notebook télécharge l’archive dans `data/` si elle est absente. La dernière cellule lance Dash et exporte les quatre graphiques dans `resultats/Kang_dashboard.html`.
-
-Équipe : Nathan KANG (chef d’équipe), Riyane IDRISSI KAITOUNI, Lucas GOUTODIER.
+Ouvrir `Kang_notebook.ipynb` et exécuter toutes les cellules. La fonction `main`, appelée dans la dernière cellule, affiche l'exploration et les quatre indicateurs, enregistre `resultats/Kang_dashboard.html` et lance le tableau de bord Dash (http://127.0.0.1:8050).
