@@ -25,4 +25,8 @@ Avant de comparer les sites, on vérifiera la couverture des compteurs. Une heur
 - Un tableau de bord Dash avec les quatre visualisations, le nom du jeu de données et les noms des membres de l’équipe.
 - Des slides PDF pour présenter le projet et ses résultats.
 
-Le notebook et le tableau de bord sont en préparation. Les instructions d’exécution seront ajoutées lorsque ces fichiers seront disponibles.
+## Exécuter le notebook
+
+Ouvrir [trafic_cycliste_paris_2025.ipynb](trafic_cycliste_paris_2025.ipynb), installer les dépendances indiquées puis exécuter toutes les cellules depuis Jupyter. Le notebook télécharge l’archive dans `data/` si elle est absente. La dernière cellule lance Dash et exporte les quatre graphiques dans `resultats/tableau_de_bord.html`.
+
+Renseigner les noms de l’équipe dans `MEMBRES` avant le rendu.
