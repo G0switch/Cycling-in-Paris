@@ -41,6 +41,6 @@ L’[export HTML des quatre analyses](resultats/tableau_de_bord.html) s’ouvre 
 
 ## Exécuter le notebook
 
-Ouvrir [trafic_cycliste_paris_2025.ipynb](trafic_cycliste_paris_2025.ipynb), installer les dépendances indiquées puis exécuter toutes les cellules depuis Jupyter. Le notebook télécharge l’archive dans `data/` si elle est absente. La dernière cellule lance Dash et exporte les quatre graphiques dans `resultats/tableau_de_bord.html`.
+Ouvrir [Kang_notebook.ipynb](Kang_notebook.ipynb), installer les dépendances indiquées puis exécuter toutes les cellules depuis Jupyter. Le notebook télécharge l’archive dans `data/` si elle est absente. La dernière cellule lance Dash et exporte les quatre graphiques dans `resultats/Kang_dashboard.html`.
 
-Renseigner les noms de l’équipe dans `MEMBRES` avant le rendu.
+Équipe : Nathan KANG (chef d’équipe), Riyane IDRISSI KAITOUNI, Lucas GOUTODIER.
